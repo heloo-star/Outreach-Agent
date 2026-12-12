@@ -1,4 +1,4 @@
-# Only needed for the Mac app window and build; `python3 app.py` uses just the standard library.
+# install.sh / build_app.sh install these into build/.venv for you. `python3 app.py` needs none of them.
 pywebview
 pyinstaller
 pillow

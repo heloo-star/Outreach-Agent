@@ -32,31 +32,32 @@ edit and approve them, then go out through your own Gmail account.
 ## Requirements
 
 - macOS
-- Python 3.10+
+- Python 3.9+ (the one from `xcode-select --install` works)
 - [Claude Code](https://claude.com/claude-code) installed and signed in (`claude auth login`).
   Research runs are billed to that account; a professor run costs roughly $0.50–$1 per person.
 - A Gmail account with 2-Step Verification and an
   [app password](https://myaccount.google.com/apppasswords). The app password is stored in your
   macOS Keychain, never in a file.
 
-## Run it
+## Install
 
-**In a browser (quickest):**
-
-```sh
-python3 app.py
-```
-
-Then open http://127.0.0.1:8787.
-
-**As a Mac app:**
+Paste this into Terminal:
 
 ```sh
-./build_app.sh
+git clone https://github.com/YOUR-USERNAME/outreach-agent.git && cd outreach-agent && ./install.sh
 ```
 
-This builds `Outreach Agent.app` with PyInstaller and installs it to `~/Applications`. Rebuild
-after changing any code. `./uninstall.sh` removes the app and its schedule.
+That builds `Outreach Agent.app`, installs it to `~/Applications`, pins it to your Dock and
+opens it. After that, launch it from the Dock, Spotlight or Launchpad like any other app.
+(Use `./install.sh --no-dock` to skip the Dock icon.)
+
+To update, `git pull` and run `./install.sh` again; your data is kept. To remove the app, its Dock
+icon and its schedule, run `./uninstall.sh`.
+
+**Without installing:** `python3 app.py` runs the same app in your browser at
+http://127.0.0.1:8787, using only the Python standard library.
+
+If you change the code, `./build_app.sh` rebuilds the app into `build/dist` without installing it.
 
 ## First-time setup
 

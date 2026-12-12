@@ -1,5 +1,6 @@
 #!/bin/zsh
-# Builds a standalone "Outreach Agent.app" (Python bundled inside) and installs it to ~/Applications.
+# Builds a standalone "Outreach Agent.app" (Python bundled inside) into build/dist.
+# ./install.sh runs this and then installs the app; use this alone to rebuild without installing.
 # Your data lives in ~/Library/Application Support/Outreach Agent and is never touched by a rebuild.
 set -e
 DIR=${0:A:h}
@@ -26,8 +27,4 @@ $VENV/bin/pyinstaller --noconfirm --log-level WARN --windowed \
   --distpath $B/dist --workpath $B/work --specpath $B \
   $DIR/outreach.py
 
-# Install (replaces the old browser launcher if present)
-mkdir -p ~/Applications
-rm -rf ~/Applications/"$APP_NAME.app"
-cp -R $B/dist/"$APP_NAME.app" ~/Applications/
-echo "Installed ~/Applications/$APP_NAME.app"
+echo "Built $B/dist/$APP_NAME.app"
