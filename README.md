@@ -44,7 +44,7 @@ edit and approve them, then go out through your own Gmail account.
 Paste this into Terminal:
 
 ```sh
-git clone https://github.com/YOUR-USERNAME/outreach-agent.git && cd outreach-agent && ./install.sh
+git clone https://github.com/heloo-star/Outreach-Agent.git && cd Outreach-Agent && ./install.sh
 ```
 
 That builds `Outreach Agent.app`, installs it to `~/Applications`, pins it to your Dock and
