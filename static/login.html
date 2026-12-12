@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outreach Agent</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Outreach">
+<meta name="theme-color" content="#f3f5f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1311" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="stylesheet" href="/static/app.css">
+<style>
+  .login { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
+  .login-box { width: min(360px, 100%); }
+  .login .mark { color: var(--green); margin-bottom: 22px; }
+  .login h1 { margin-bottom: 6px; }
+  .login p.muted { margin: 0 0 24px; }
+  .login form { display: flex; flex-direction: column; gap: 10px; }
+  .login .btn { padding: 10px 14px; font-size: 15px; }
+  .login input { font-size: 16px; padding: 10px 12px; }
+  .login-error { color: var(--red); font-size: 13.5px; margin: 0; }
+  .login-error:empty { display: none; }
+</style>
+</head>
+<body>
+<main class="login">
+  <div class="login-box">
+    <svg class="mark" viewBox="0 0 32 32" width="40" height="40" aria-hidden="true">
+      <rect width="32" height="32" rx="8" fill="currentColor"/>
+      <path d="M8 11.5h16v10H8z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="m8.6 12 7.4 5.6 7.4-5.6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>
+    </svg>
+    <h1>Outreach Agent</h1>
+    <p class="muted">Enter the phone password you set in Setup on your Mac.</p>
+    <form method="post" action="/login">
+      <input type="password" name="password" required autofocus autocomplete="current-password" aria-label="Phone password" placeholder="Password">
+      <p class="login-error" role="alert">{{ERROR}}</p>
+      <button class="btn primary">Sign in</button>
+    </form>
+  </div>
+</main>
+</body>
+</html>

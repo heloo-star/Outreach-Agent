@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outreach Agent</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Outreach">
+<meta name="theme-color" content="#f3f5f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1311" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="stylesheet" href="/static/app.css">
+<script>window.TOKEN = "{{TOKEN}}"; window.IS_PHONE = {{PHONE}};</script>
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="currentColor"/>
+        <path d="M8 11.5h16v10H8z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="m8.6 12 7.4 5.6 7.4-5.6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand-text">
+        <div class="brand-name">Outreach Agent</div>
+        <div class="brand-sub" id="brand-sub">Professor outreach</div>
+      </div>
+    </div>
+    <nav>
+      <div class="nav-label">Professors</div>
+      <a href="#review" data-view="review"><span>Review</span><span class="count strong" id="nav-review"></span></a>
+      <a href="#sent" data-view="sent"><span>Sent</span><span class="count" id="nav-sent"></span></a>
+      <a href="#universities" data-view="universities"><span>Universities</span><span class="count" id="nav-universities"></span></a>
+      <a href="#pitch" data-view="pitch"><span>Pitch</span><span class="count" id="nav-pitch"></span></a>
+      <div class="nav-label">Networking</div>
+      <a href="#net-review" data-view="net-review"><span>Review</span><span class="count strong" id="nav-net-review"></span></a>
+      <a href="#net-sent" data-view="net-sent"><span>Sent</span><span class="count" id="nav-net-sent"></span></a>
+      <a href="#coffee" data-view="coffee"><span>Coffee chats</span><span class="count" id="nav-coffee"></span></a>
+      <a href="#companies" data-view="companies"><span>Companies</span><span class="count" id="nav-companies"></span></a>
+      <a href="#goals" data-view="goals"><span>People &amp; goals</span><span class="count" id="nav-goals"></span></a>
+      <div class="nav-gap"></div>
+      <a href="#profile" data-view="profile"><span>Profile</span></a>
+      <a href="#setup" data-view="setup"><span>Setup</span><span class="count" id="nav-setup"></span></a>
+      <a href="#activity" data-view="activity"><span>Activity</span><span class="dot-live" id="nav-live" hidden></span></a>
+    </nav>
+    <div class="sidebar-foot"><div id="sidebar-status"></div><button class="link-btn" id="btn-logout" hidden>Sign out of this phone</button></div>
+  </aside>
+
+  <main id="main">
+    <!-- SETUP -->
+    <section class="view" id="view-setup">
+      <header class="page-head">
+        <div>
+          <h1>Setup</h1>
+          <p class="lede">Connect your Gmail and Claude, fill in your profile, then let the agent find professors for you every day.</p>
+        </div>
+        <button class="btn" id="btn-deep-check">Run full check</button>
+      </header>
+
+      <div class="progress">
+        <div class="progress-text"><strong id="setup-progress-label">—</strong><span class="muted" id="setup-progress-hint"></span></div>
+        <div class="segments" id="setup-bar"></div>
+      </div>
+
+      <ol class="steps">
+        <li class="step" id="step-gmail">
+          <div class="step-status" data-check="gmail_address"></div>
+          <div class="step-body">
+            <div class="step-head"><h3>Gmail account</h3><span class="step-state"></span></div>
+            <p class="muted">The address professors will get your emails from. Use one with your real name in it.</p>
+            <form class="inline-form" id="form-email">
+              <input type="email" name="email" placeholder="you@gmail.com" required autocomplete="email" aria-label="Gmail address">
+              <button class="btn">Save</button>
+            </form>
+          </div>
+        </li>
+
+        <li class="step" id="step-password">
+          <div class="step-status" data-check="app_password"></div>
+          <div class="step-body">
+            <div class="step-head"><h3>Gmail app password</h3><span class="step-state"></span></div>
+            <p class="muted">Turn on 2‑Step Verification for that account, then
+              <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">create an app password</a>.
+              It's kept in your Mac's Keychain, not in a file.</p>
+            <form class="inline-form" id="form-password">
+              <input type="password" name="password" placeholder="xxxx xxxx xxxx xxxx" required autocomplete="off" aria-label="App password">
+              <button class="btn">Save to Keychain</button>
+            </form>
+            <p class="check-line" data-deep="gmail_login"></p>
+          </div>
+        </li>
+
+        <li class="step" id="step-profile">
+          <div class="step-status" data-check="profile"></div>
+          <div class="step-body">
+            <div class="step-head"><h3>Your profile</h3><span class="step-state"></span></div>
+            <p class="muted" data-detail="profile"></p>
+            <a class="btn" href="#profile">Edit profile</a>
+          </div>
+        </li>
+
+        <li class="step" id="step-resume">
+          <div class="step-status optional" data-check="resume"></div>
+          <div class="step-body">
+            <div class="step-head"><h3>Resume</h3><span class="step-state"></span></div>
+            <p class="muted" data-detail="resume"></p>
+            <div class="row-actions">
+              <label class="btn">Upload PDF<input type="file" accept="application/pdf" class="resume-input" hidden></label>
+              <a class="btn ghost resume-view" href="/resume.pdf" target="_blank" hidden>View</a>
+              <button class="btn ghost danger resume-remove" hidden>Remove</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="step" id="step-claude">
+          <div class="step-status" data-check="claude_cli"></div>
+          <div class="step-body">
+            <div class="step-head"><h3>Claude</h3><span class="step-state"></span></div>
+            <p class="muted">Does the research and writing through Claude Code on this Mac.</p>
+            <p class="check-line" data-detail="claude_cli"></p>
+            <p class="check-line" data-deep="claude_auth"></p>
+          </div>
+        </li>
+
+        <li class="step" id="step-schedule">
+          <div class="step-status" data-check="schedule"></div>
+          <div class="step-body">
+            <div class="step-head"><h3>Daily schedule</h3><span class="step-state"></span></div>
+            <p class="muted">The agent researches new professors in the morning. Later in the day you get a reminder to review and send. Networking never runs on a schedule; it only runs when you click Find people now.</p>
+            <div class="schedule-grid">
+              <label>Professors per day
+                <select name="daily_count" data-config></select>
+              </label>
+              <label>Research at
+                <select name="research_hour" data-config></select>
+              </label>
+              <label>Review reminder at
+                <select name="review_hour" data-config></select>
+              </label>
+            </div>
+            <div class="row-actions">
+              <label class="switch"><input type="checkbox" id="schedule-toggle"><span class="track"></span><span>Run every day</span></label>
+            </div>
+          </div>
+        </li>
+      </ol>
+
+      <div class="try">
+        <div>
+          <h2>Try it out</h2>
+          <p class="muted">Send yourself a test email, or start a run now instead of waiting for the schedule.</p>
+        </div>
+        <div class="row-actions">
+          <button class="btn" id="btn-test-email">Send test email</button>
+          <button class="btn" data-run="networking">Find people now</button>
+          <button class="btn primary" data-run="research">Find professors now</button>
+        </div>
+      </div>
+
+      <section class="phone" id="phone-section">
+        <div class="phone-intro">
+          <h2>Phone access</h2>
+          <p class="muted">Review and send from your iPhone. Works while this Mac is awake and Outreach Agent is open. Your phone signs in with its own password.</p>
+        </div>
+        <div class="phone-body">
+          <form class="inline-form" id="form-phone-password">
+            <input type="password" name="password" minlength="8" required autocomplete="new-password" aria-label="Phone password" placeholder="Choose a password (8+ characters)">
+            <button class="btn">Set password</button>
+          </form>
+          <div class="row-actions">
+            <label class="switch"><input type="checkbox" id="phone-toggle"><span class="track"></span><span>Allow phone access</span></label>
+          </div>
+          <p class="check-line" id="phone-status"></p>
+          <dl class="phone-urls" id="phone-urls"></dl>
+          <details class="phone-help">
+            <summary>How to set it up on your iPhone</summary>
+            <ol>
+              <li>Install <a href="https://tailscale.com/download/mac" target="_blank" rel="noopener">Tailscale on this Mac</a> and <a href="https://apps.apple.com/app/tailscale/id1470499037" target="_blank" rel="noopener">on your iPhone</a>, and sign in to the same account on both. This lets your phone reach the Mac from anywhere. Without it, your phone has to be on the same Wi‑Fi.</li>
+              <li>Open the Tailscale address above in Safari on your phone and sign in with your phone password.</li>
+              <li>Tap Share, then Add to Home Screen, so it opens like an app.</li>
+            </ol>
+          </details>
+        </div>
+      </section>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="view" id="view-profile">
+      <header class="page-head">
+        <div>
+          <h1>Profile</h1>
+          <p class="lede">The agent uses this to pick professors and write every email. Specific details make better emails.</p>
+        </div>
+      </header>
+      <form id="form-profile" class="sheet form-sheet"></form>
+      <div class="sticky-bar">
+        <span class="muted" id="profile-dirty"></span>
+        <button class="btn primary" form="form-profile">Save profile</button>
+      </div>
+    </section>
+
+    <!-- PITCH -->
+    <section class="view" id="view-pitch">
+      <header class="page-head">
+        <div>
+          <h1>Research pitch</h1>
+          <p class="lede">Describe a project you want to pitch. While it's on, the agent looks for professors whose work fits it, and every email pitches it.</p>
+        </div>
+      </header>
+      <form id="form-pitch">
+        <div class="pitch-toggle">
+          <label class="switch"><input type="checkbox" name="enabled" id="pitch-enabled"><span class="track"></span><span>Pitch this project in emails</span></label>
+          <span class="muted" id="pitch-status"></span>
+        </div>
+        <div class="sheet form-sheet" id="pitch-fields"></div>
+      </form>
+      <aside class="note">
+        <h3>What makes a pitch work</h3>
+        <p>Keep the question narrow enough to start this year. Say honestly what you've already tried, even small steps. Make one clear ask, like feedback, 30 minutes of advice, or a summer spot. Professors reply to students who have already started.</p>
+      </aside>
+      <div class="sticky-bar">
+        <span class="muted" id="pitch-dirty"></span>
+        <button class="btn primary" form="form-pitch">Save pitch</button>
+      </div>
+    </section>
+
+    <!-- PROFESSORS -->
+    <section class="view" id="view-review" data-track="research">
+      <header class="page-head">
+        <div>
+          <h1 class="review-date">Review</h1>
+          <p class="lede review-lede"></p>
+        </div>
+        <button class="btn" data-run="research">Find more professors</button>
+      </header>
+      <div class="research-banner" hidden><span class="spinner"></span> Researching professors. This usually takes a few minutes, and new letters appear here when it's done.</div>
+      <div class="drafts"></div>
+      <div class="sticky-bar send-bar" hidden>
+        <label class="check-all"><input type="checkbox" class="approve-all"> Approve all</label>
+        <span class="muted approved-count">0 approved</span>
+        <button class="btn primary btn-send">Send approved</button>
+      </div>
+    </section>
+    <section class="view" id="view-sent" data-track="research">
+      <header class="page-head">
+        <div>
+          <h1>Sent</h1>
+          <p class="lede sent-lede">Everyone you've emailed. The agent never contacts the same professor twice.</p>
+        </div>
+        <button class="btn btn-check-replies">Check for replies</button>
+      </header>
+      <p class="replies-status"></p>
+      <div class="sent-list"></div>
+    </section>
+    <section class="view" id="view-universities" data-track="research">
+      <header class="page-head">
+        <div>
+          <h1>Universities</h1>
+          <p class="lede groups-lede">Where the professors you've reached out to work.</p>
+        </div>
+      </header>
+      <div class="groups-list"></div>
+    </section>
+
+    <!-- NETWORKING -->
+    <section class="view" id="view-net-review" data-track="networking">
+      <header class="page-head">
+        <div>
+          <h1 class="review-date">Review</h1>
+          <p class="lede review-lede"></p>
+        </div>
+        <button class="btn" data-run="networking">Find more people</button>
+      </header>
+      <div class="research-banner" hidden><span class="spinner"></span> Finding people to network with. This usually takes a few minutes, and new letters appear here when it's done.</div>
+      <div class="drafts"></div>
+      <div class="sticky-bar send-bar" hidden>
+        <label class="check-all"><input type="checkbox" class="approve-all"> Approve all</label>
+        <span class="muted approved-count">0 approved</span>
+        <button class="btn primary btn-send">Send approved</button>
+      </div>
+    </section>
+    <section class="view" id="view-net-sent" data-track="networking">
+      <header class="page-head">
+        <div>
+          <h1>Sent</h1>
+          <p class="lede sent-lede">Everyone you've reached out to for networking. Nobody is emailed twice.</p>
+        </div>
+        <button class="btn btn-check-replies">Check for replies</button>
+      </header>
+      <p class="replies-status"></p>
+      <div class="sent-list"></div>
+    </section>
+    <section class="view" id="view-coffee" data-track="networking">
+      <header class="page-head">
+        <div>
+          <h1>Coffee chats</h1>
+          <p class="lede coffee-lede">Who said yes or no to a coffee chat, and when you're meeting.</p>
+        </div>
+        <button class="btn btn-check-replies">Check for replies</button>
+      </header>
+      <p class="replies-status"></p>
+      <div class="coffee-list"></div>
+    </section>
+    <section class="view" id="view-companies" data-track="networking">
+      <header class="page-head">
+        <div>
+          <h1>Companies</h1>
+          <p class="lede groups-lede">Where the people you've reached out to work.</p>
+        </div>
+      </header>
+      <div class="groups-list"></div>
+    </section>
+
+    <section class="view" id="view-goals">
+      <header class="page-head">
+        <div>
+          <h1>People &amp; goals</h1>
+          <p class="lede">Choose specific people to write to, or let the agent find people for you. Either way, networking only runs when you click a button here. Your Profile is used for who you are.</p>
+        </div>
+      </header>
+      <div class="sheet form-sheet">
+        <section class="form-group">
+          <div class="form-group-head"><h2>People you choose</h2><p>Add someone by name and company. The agent confirms they work there, finds an email address they've published, and writes the letter. If it can't, it tells you why.</p></div>
+          <div>
+            <form id="form-target" class="target-form">
+              <input type="text" name="name" required maxlength="100" placeholder="Name" aria-label="Name">
+              <input type="text" name="company" required maxlength="100" placeholder="Company" aria-label="Company">
+              <input type="text" name="note" maxlength="300" class="note-input" placeholder="Optional: their role or a link to their bio, so the agent finds the right person" aria-label="Note">
+              <button class="btn">Add person</button>
+            </form>
+            <ul class="target-list" id="target-list"></ul>
+            <div class="row-actions">
+              <button class="btn primary" data-run="targets" id="btn-run-targets">Research these people</button>
+              <button type="button" class="link-btn" id="btn-clear-targets" hidden>Clear finished</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <h2 class="between">Your goals</h2>
+      <p class="muted between-sub">Used for every networking letter (each one asks for a coffee chat): what you want to talk about, and who the agent looks for when you click Find people now.</p>
+      <form id="form-goals" class="sheet form-sheet"></form>
+      <aside class="note">
+        <h3>What gets replies</h3>
+        <p>Ask for something small and specific, like a 15-minute call or two questions by email. People say yes to students who are curious about their work, and say no to anything that reads like a job application. Mention a project of yours only if it connects to what they do.</p>
+      </aside>
+      <div class="sticky-bar">
+        <span class="muted" id="goals-dirty"></span>
+        <label class="run-count">Find <select name="net_daily_count" data-config aria-label="People to find each run"></select></label>
+        <button class="btn" data-run="networking" id="btn-goals-run">Find people now</button>
+        <button class="btn primary" form="form-goals">Save goals</button>
+      </div>
+    </section>
+
+    <!-- ACTIVITY -->
+    <section class="view" id="view-activity">
+      <header class="page-head">
+        <div>
+          <h1>Activity</h1>
+          <p class="lede">What the agent has been doing, newest at the bottom.</p>
+        </div>
+        <button class="btn" id="btn-refresh-logs">Refresh</button>
+      </header>
+      <div class="sheet log-card">
+        <div class="log-head"><h3>Research runs</h3><span class="muted" id="research-state"></span></div>
+        <pre class="log" id="log-research"></pre>
+      </div>
+      <div class="sheet log-card">
+        <div class="log-head"><h3>App and sending</h3></div>
+        <pre class="log" id="log-app"></pre>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<dialog id="confirm-dialog">
+  <form method="dialog">
+    <h3 id="confirm-title"></h3>
+    <p class="muted" id="confirm-text"></p>
+    <div class="row-actions end">
+      <button class="btn ghost" value="cancel">Cancel</button>
+      <button class="btn primary" value="ok" id="confirm-ok">Confirm</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
