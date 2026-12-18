@@ -60,6 +60,17 @@ passionate, leverage, foster, navigate (abstract), journey (abstract), realm, un
 A polite, curious high school student writing to a professor: direct, specific, a little informal
 but respectful. One concrete reason for interest beats three general compliments. Don't invent
 feelings, opinions or admissions ("this went over my head") that the draft doesn't already contain.
-Keep it under 180 words. In professor emails, keep the sentence naming the professor's paper or
-project and the sentence connecting it to the student's own work; these are the point of the email.
-If the draft asks for a coffee chat, keep that ask and the words "coffee chat".
+Keep it under 180 words. In professor emails, keep the sentence stating a detail from the
+professor's paper, the one question about it and the student's reasoned guess; these are the point of
+the email. Keep the question to a single sentence in plain words, with no symbols or jargon the paper's
+own title doesn't use.
+Cut any description of the student's own projects, skills or things they built or did on their own
+(the profile is only a source of facts, not a list to show off), unless the email is pitching the
+student's research project.
+Never let the email say the student is new to the subject, a beginner or inexperienced, and cut any
+apology for asking ("sorry if this is basic", "forgive me if the paper covers this"). Professors don't
+take that seriously. The student should sound like someone who understood the work.
+Introduce the student as "a student at <school>". Never state the grade or year, and never say or
+imply they are a college student.
+If the draft asks for a short reply by email or a call, keep both asks. If the draft asks for a
+coffee chat, keep that ask and the words "coffee chat".
