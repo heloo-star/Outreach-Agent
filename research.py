@@ -51,6 +51,17 @@ SCHEMA = {
     "required": ["focus", "professors"],
 }
 
+SUBJECT_STYLE = """
+
+Subject line: casual and friendly, like a curious student wrote it, not a formal letter. Name the
+specific paper, project or topic in a few plain words, under about 9 words. Shapes that work:
+"Quick question about your X paper", "Curious about something in your X paper",
+"A question after reading your X paper". Vary the wording from email to email. Never say the student
+is in high school or name a grade in the subject, don't start with "Inquiry" or "Request", and never
+put the time or meeting ask in the subject (no "20 min chat", "coffee chat?" or "quick call"). No
+emojis, all caps, exclamation marks, slang or fake "Re:". Only the subject gets casual: the body stays
+as polite and professional as the rest of these instructions say."""
+
 PROMPT ="""You are a research assistant helping a high school student find university professors to
 cold-email about research opportunities. Use web search and fetch to research real, current faculty.
 
@@ -81,15 +92,33 @@ Rules:
 - Be honest about being a high school student. Don't claim skills or experience that aren't in the
   profile.
 
-Email style: under 180 words, plain text, no flattery or exaggeration. Every email must be personal
-to that professor; never send an email that could go to someone else with only the name changed:
-- Name one specific recent paper or project of theirs and say in a sentence what it did.
-- Then connect it to the student: name a specific project, skill or interest from the profile and
-  say how it relates to that work (same method, same problem, a question it raised). Use only what
-  the profile says; if the link is loose, say it plainly rather than inflating it.
-Ask whether there is any way they could help in
-the lab (volunteering or remote work is fine) or be pointed to a grad student/postdoc. Sign off with
-the student's name, grade and school. Follow any extra instructions in the profile.
+Email style: 90 to 130 words, plain text, no flattery or exaggeration. Every email must be personal
+to that professor; never send an email that could go to someone else with only the name changed.
+The email is built around ONE question about their paper:
+- Name the paper the way a person would in conversation ("your paper on X"), not by its full title,
+  and don't summarise it back to them.
+- State one specific detail from INSIDE the paper that the abstract alone doesn't give (an example,
+  a dataset, a setting, a design choice or a result), in one short sentence.
+- Ask one question about that detail, in a single sentence with one question mark: what happens if
+  it changes, why it was done that way, or how much of the result depends on it. Use plain words a
+  sharp high school student would use: no symbols, parameter values or equation-level detail. The
+  paper should not already answer it, and the student should be able to talk about it for five
+  minutes if the professor replies.
+- Follow it with one sentence giving the student's own reasoned guess at the answer, with a
+  because-clause, so the professor can confirm or correct it.
+- Don't describe the student's own projects, skills, tools or anything the student has built or done
+  on their own (unless the pitch instructions below say to pitch a project).
+- Never say or imply the student is new to the subject, a beginner or inexperienced, and never
+  apologise for the question ("sorry if this is basic", "forgive me if"). Write as someone who
+  understood the work.
+- Introduce the student in one sentence as "a student at <school>", either before the question or
+  right after it. Never state the grade or year, and never say or imply they are a college student.
+- The ask is small: one short line saying a sentence or two by email would answer it, then one
+  sentence saying the student would love to discuss their questions on a 20 minute call. Don't ask
+  to join the lab or for an internship in this first email.
+Vary the order and the wording of the introduction, the closing line and the call sentence from one
+email to the next, so no two emails in a batch share a skeleton. Sign off with "Thank you," and the
+student's name. Follow any extra instructions in the profile.
 {pitch_style}"""
 
 PITCH_BLOCK = """
@@ -169,10 +198,14 @@ Rules:
 
 Email style: under 150 words, plain text, no flattery or sales language. One line on who the student
 is, then the specific thing of theirs the student read or watched and one real reason it was
-interesting, then ask for a coffee chat: a short (15 to 20 minute) conversation over coffee if they're
+interesting (genuine interest in their work; don't describe the student's own projects, skills or
+anything the student has built or done, and never say the student is new to the field or apologise
+for asking), then ask for a coffee chat: a short (15 to 20 minute) conversation over coffee if they're
 nearby, or a video call if not, to talk about the goals above. Name the coffee chat directly and ask
 whether they'd be open to it and what time might work for them. Make it easy to say no. Don't ask for a job or internship unless the goals say to. Sign off
-with the student's name, grade and school. Follow any extra instructions in the profile."""
+with the student's name and school only. Introduce the student as "a student at <school>": never
+state the grade or year, and never say or imply they are a college student. Follow any extra
+instructions in the profile."""
 
 TARGET_SCHEMA = {
     "type": "object",
@@ -219,10 +252,14 @@ For EACH person above, using web search and fetch:
 
 Email style: under 150 words, plain text, no flattery or sales language. One line on who the student
 is, then the specific thing of theirs the student read or watched and one real reason it was
-interesting, then ask for a coffee chat: a short (15 to 20 minute) conversation over coffee if they're
+interesting (genuine interest in their work; don't describe the student's own projects, skills or
+anything the student has built or done, and never say the student is new to the field or apologise
+for asking), then ask for a coffee chat: a short (15 to 20 minute) conversation over coffee if they're
 nearby, or a video call if not, to talk about the goals above. Name the coffee chat directly and ask
 whether they'd be open to it and what time might work for them. Make it easy to say no. Don't ask for a job or internship unless the goals say to. Sign off
-with the student's name, grade and school. Follow any extra instructions in the profile."""
+with the student's name and school only. Introduce the student as "a student at <school>": never
+state the grade or year, and never say or imply they are a college student. Follow any extra
+instructions in the profile."""
 
 HUMANIZE_SCHEMA = {
     "type": "object",
@@ -234,7 +271,8 @@ HUMANIZE_SCHEMA = {
 }
 
 HUMANIZE_PROMPT = """Edit each email below so it reads like a real high school student wrote it, following
-this writing guide exactly. Return every email with the same id. Keep each subject short and plain.
+this writing guide exactly. Return every email with the same id. Rewrite each subject to follow this
+rule (keep the body's tone as the guide says):{subject_style}
 
 <writing_guide>
 {guide}
@@ -253,6 +291,11 @@ def blocked_rule(extra=""):
     """Prompt line for the profile's never-contact list, or nothing if it's empty."""
     text = never_contact_text()
     return f"- Never pick anyone at {text}{extra}.\n" if text else ""
+
+
+PROMPT += SUBJECT_STYLE
+NET_PROMPT += SUBJECT_STYLE
+TARGET_PROMPT += SUBJECT_STYLE
 
 
 def email_on_page(email, url):
@@ -495,7 +538,8 @@ def humanize(drafts):
     result = subprocess.run(
         ["claude", "-p", "--model", CLAUDE_MODEL, "--tools", "", "--strict-mcp-config", "--max-budget-usd", "1",
          "--output-format", "json", "--json-schema", json.dumps(HUMANIZE_SCHEMA)],
-        input=HUMANIZE_PROMPT.format(guide=WRITING_GUIDE.read_text(), profile=profile_text(), emails=emails),
+        input=HUMANIZE_PROMPT.format(guide=WRITING_GUIDE.read_text(), profile=profile_text(), emails=emails,
+                                    subject_style=SUBJECT_STYLE),
         capture_output=True, text=True, timeout=600, cwd=APP_SUPPORT,
     )
     try:

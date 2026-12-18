@@ -13,6 +13,10 @@ edit and approve them, then go out through your own Gmail account.
 - **Professor research** — finds faculty whose recent work matches your profile, with the paper
   each email references and the official page where the email address was found. Every address is
   re-checked against that page and drafts are marked verified or not.
+- **One real question per email** — each professor email asks a single plain-language question about
+  a detail inside their paper, adds your reasoned guess at the answer, and asks only for a short
+  reply (plus a line about a 20 minute call). No summary of their abstract, no list of your own
+  achievements, and a casual subject line that names the paper.
 - **Project pitch (optional)** — describe a project you want to pitch and the agent picks
   professors closest to it and builds the email around your ask.
 - **Networking** — finds people in industry by your goals, or researches specific people you name,
